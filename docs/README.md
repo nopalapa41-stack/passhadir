@@ -181,12 +181,13 @@ Status pengajuan:
 
 ### 4.7 Pengaturan
 
-Admin dapat mengatur:
+Admin dan guru dapat mengatur:
 
 - nama sekolah;
 - jam mulai sekolah;
-- batas keterlambatan;
-- durasi berlaku passcode.
+- durasi berlaku passcode (3, 5, 10, atau 15 menit; default 5 menit);
+- toleransi keterlambatan (default 15 menit, dapat dinonaktifkan);
+- rekap harian email ke wali kelas pukul 16:30 WIB.
 
 ## 5. Alur Operasional Harian
 
@@ -203,7 +204,7 @@ Admin dapat mengatur:
 1. Siswa membuka kiosk.
 2. Siswa mencari nama/NIS.
 3. Siswa memasukkan passcode.
-4. Sistem mencatat siswa sebagai `hadir` jika valid.
+4. Sistem mencatat siswa sebagai `hadir` jika valid. Check-in setelah batas toleransi ditandai `Terlambat` dan tetap dihitung hadir.
 5. Guru memantau jumlah hadir pada halaman sesi.
 6. Guru melakukan generate ulang jika passcode sudah kedaluwarsa atau perlu diganti.
 
@@ -214,6 +215,7 @@ Admin dapat mengatur:
 3. Admin memeriksa pengajuan izin/sakit.
 4. Admin memeriksa Log Passcode jika ada percobaan mencurigakan.
 5. Guru atau admin mengunduh laporan CSV jika dibutuhkan.
+6. Sistem mengirim rekap harian ke email wali kelas pukul 16:30 WIB jika fitur diaktifkan.
 
 ## 6. Struktur Folder Penting
 

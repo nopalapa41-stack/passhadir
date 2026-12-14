@@ -112,10 +112,10 @@
                             </div>
                         </td>
                         <td class="px-4 sm:px-5 py-3.5 whitespace-nowrap">
-                            <p class="text-slate-600">{{ $session->passcode_duration_seconds / 60 }} menit</p>
+                            <p class="text-slate-600">Berlaku harian</p>
                             <p class="text-xs text-slate-400">
                                 @if ($session->status === 'active')
-                                    ⏱ {{ $session->remainingSeconds() }}d tersisa
+                                    ⏱ s.d. {{ $session->passcode_expires_at->format('H:i') }}
                                 @elseif ($session->closed_at)
                                     Ditutup ({{ $session->closed_at->format('H:i') }})
                                 @else

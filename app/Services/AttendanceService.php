@@ -23,7 +23,7 @@ class AttendanceService
             // Close any stale active session for this class first
             $schoolClass->classSessions()->where('status', 'active')->update(['status' => 'closed', 'closed_at' => now()]);
 
-            $duration = Setting::current()->passcode_expiration_seconds;
+            $duration = $this->passcodeDurationSeconds(Setting::current());
 
             $session = $schoolClass->classSessions()->create([
                 'teacher_id' => $teacherId,
@@ -51,10 +51,11 @@ class AttendanceService
     /** Rotate the 4-digit passcode without closing the session. */
     public function regeneratePasscode(ClassSession $session): ClassSession
     {
-        $duration = Setting::current()->passcode_expiration_seconds;
+        $duration = $this->passcodeDurationSeconds(Setting::current());
 
         $session->update([
             'passcode' => $this->generatePasscode(),
+            'passcode_duration_seconds' => $duration,
             'passcode_expires_at' => now()->addSeconds($duration),
             'status' => 'active',
         ]);
@@ -140,8 +141,15 @@ class AttendanceService
             'student_id' => $student->id,
         ]);
 
+        if (! $attendance->checked_in_at) {
+            $settings = Setting::current();
+            $attendance->checked_in_at = now();
+            $attendance->is_late = $settings->late_tolerance_enabled
+                && $session->opened_at
+                && now()->gt($session->opened_at->copy()->addMinutes($settings->late_cutoff_minutes));
+        }
+
         $attendance->status = 'hadir';
-        $attendance->checked_in_at = now();
         $attendance->save();
 
         return $attendance;
@@ -152,5 +160,11 @@ class AttendanceService
     private function generatePasscode(): string
     {
         return str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
+    }
+
+    /** Resolve the configured passcode lifetime in seconds. */
+    private function passcodeDurationSeconds(Setting $settings): int
+    {
+        return (int) min(65535, max(60, $settings->passcode_expiration_seconds));
     }
 }

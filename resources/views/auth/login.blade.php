@@ -1,133 +1,98 @@
 <x-guest-layout>
-    <div class="min-h-screen flex flex-col lg:flex-row bg-[#f8f9ff]">
-        {{-- Left Hero Section (1:1 Figma Design PAGE - LOGIN) --}}
-        <div class="lg:w-1/2 bg-gradient-to-b from-[#004ac6] via-[#0042b3] to-[#002e82] text-white p-10 sm:p-16 lg:p-20 flex flex-col justify-between relative overflow-hidden shrink-0">
-            {{-- Background subtle blur glow --}}
-            <div class="absolute -top-32 -left-32 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-400/15 rounded-full blur-3xl pointer-events-none"></div>
+    <x-auth-shell
+        title="Masuk ke Akun"
+        subtitle="Silakan masuk menggunakan akun terdaftar Anda."
+    >
+        <form method="POST" action="{{ route('login') }}" class="space-y-[18px]">
+            @csrf
 
-            {{-- Top Branding: Logo & Tagline --}}
-            <div class="relative z-10">
-                <div class="flex items-center gap-3.5">
-                    <div class="h-12 w-12 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center backdrop-blur-md shadow-sm">
-                        <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                            <circle cx="12" cy="7" r="4" />
+            <div>
+                <label for="email" class="mb-2 block text-xs font-semibold uppercase tracking-[0.6px] text-[#334155]">
+                    Username
+                </label>
+                <input id="email"
+                       type="text"
+                       name="email"
+                       value="{{ old('email') }}"
+                       required
+                       autocomplete="username"
+                       placeholder="Masukkan username Anda"
+                       class="block h-[45px] w-full rounded-lg border border-[#E2E8F0] bg-white px-4 text-sm text-[#0F172A] placeholder-[#94A3B8] transition focus:border-[#2563EB] focus:outline-none focus:ring-3 focus:ring-[#DBEAFE]">
+                <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+            </div>
+
+            <div>
+                <label for="password" class="mb-2 block text-xs font-semibold uppercase tracking-[0.6px] text-[#334155]">
+                    Kata Sandi
+                </label>
+                <div class="relative">
+                    <input id="password"
+                           type="password"
+                           name="password"
+                           required
+                           autocomplete="current-password"
+                           placeholder="••••••••"
+                           class="block h-[45px] w-full rounded-lg border border-[#E2E8F0] bg-white px-4 pr-12 text-sm tracking-widest text-[#0F172A] placeholder-[#94A3B8] transition focus:border-[#2563EB] focus:outline-none focus:ring-3 focus:ring-[#DBEAFE]">
+                    <button type="button"
+                            id="toggle-password"
+                            aria-label="Tampilkan sandi"
+                            title="Tampilkan sandi"
+                            class="absolute inset-y-0 right-0 flex w-11 cursor-pointer items-center justify-center rounded-r-lg text-[#94A3B8] transition hover:text-[#334155] focus:outline-none focus-visible:text-[#2563EB]">
+                        <svg id="eye-icon-show" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                            <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                         </svg>
-                    </div>
-                    <div>
-                        <span class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Pass Hadir</span>
-                        <span class="block text-xs sm:text-sm text-blue-100/90 font-medium">Sistem Presensi Siswa &amp; Guru</span>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Main Big Headline & Badge matching Figma --}}
-            <div class="relative z-10 my-auto py-12 max-w-xl">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white mb-6 backdrop-blur-sm shadow-xs">
-                    <span class="h-2 w-2 rounded-full bg-[#6cf8bb]"></span>
-                    Platform Presensi Terintegrasi &amp; Real-time
-                </div>
-                <h1 class="text-4xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.18]">
-                    Kelola kehadiran<br>
-                    akademik sekolah<br>
-                    secara mudah, tepat,<br>
-                    dan transparan.
-                </h1>
-            </div>
-
-            {{-- Bottom school note --}}
-            <div class="relative z-10 text-xs text-blue-200/80">
-                <span>v2.4.0 &bull; Pass Hadir Portal Terpadu</span>
-            </div>
-        </div>
-
-        {{-- Right Column Form Section (1:1 Figma Card) --}}
-        <div class="flex-1 flex items-center justify-center p-6 sm:p-12 lg:p-16">
-            <div class="w-full max-w-md bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-[#e2e8f0]/80">
-                <div class="text-center mb-8">
-                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0b1c30]">
-                        Masuk ke Akun
-                    </h2>
-                    <p class="mt-2 text-sm text-[#737686]">
-                        Silakan masuk menggunakan akun terdaftar Anda.
-                    </p>
-                </div>
-
-                <!-- Session Status -->
-                <x-auth-session-status class="mb-4" :status="session('status')" />
-
-                <form method="POST" action="{{ route('login') }}" class="space-y-5">
-                    @csrf
-
-                    <!-- Email / Username Address -->
-                    <div>
-                        <label for="email" class="block text-xs font-bold text-[#434655] uppercase tracking-wider mb-2">
-                            USERNAME
-                        </label>
-                        <input id="email"
-                               type="text"
-                               name="email"
-                               value="{{ old('email', 'admin@passhadir.test') }}"
-                               required
-                               autofocus
-                               placeholder="Contoh: johndoe"
-                               class="block w-full px-4 py-3 rounded-xl border border-[#cbd5e1] text-[#0b1c30] placeholder-[#94a3b8] text-sm focus:border-[#004ac6] focus:ring-3 focus:ring-[#dce9ff] transition shadow-xs">
-                        <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
-                    </div>
-
-                    <!-- Password -->
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="password" class="block text-xs font-bold text-[#434655] uppercase tracking-wider">
-                                KATA SANDI
-                            </label>
-                            @if (Route::has('password.request'))
-                                <a class="text-xs font-medium text-[#004ac6] hover:underline" href="{{ route('password.request') }}">
-                                    Lupa sandi?
-                                </a>
-                            @endif
-                        </div>
-                        <input id="password"
-                               type="password"
-                               name="password"
-                               value="password"
-                               required
-                               autocomplete="current-password"
-                               placeholder="••••••••"
-                               class="block w-full px-4 py-3 rounded-xl border border-[#cbd5e1] text-[#0b1c30] placeholder-[#94a3b8] text-sm focus:border-[#004ac6] focus:ring-3 focus:ring-[#dce9ff] transition shadow-xs">
-                        <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
-                    </div>
-
-                    <!-- Remember Me checkbox matching Figma -->
-                    <div class="flex items-center justify-between pt-1">
-                        <label for="remember_me" class="inline-flex items-center cursor-pointer">
-                            <input id="remember_me"
-                                   type="checkbox"
-                                   name="remember"
-                                   checked
-                                   class="h-4 w-4 rounded border-slate-300 text-[#004ac6] focus:ring-[#004ac6]">
-                            <span class="ml-2.5 text-sm text-[#434655]">Ingat sesi saya</span>
-                        </label>
-                    </div>
-
-                    <!-- Submit Button matching Figma -->
-                    <button type="submit"
-                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#004ac6] hover:bg-[#003ea8] text-white font-bold text-sm shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-[#dce9ff] transition active:scale-[0.99] cursor-pointer">
-                        <span>Masuk ke Akun</span>
+                        <svg id="eye-icon-hide" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12c1.292 4.338 5.31 7.5 10.066 7.5.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
+                        </svg>
                     </button>
-                </form>
-
-                {{-- Direct Link to Student Kiosk --}}
-                <div class="mt-8 pt-6 border-t border-[#e2e8f0] text-center">
-                    <p class="text-xs text-[#737686] mb-2">Siswa ingin melakukan absensi mandiri?</p>
-                    <a href="{{ route('check-in.create') }}"
-                       class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#eff4ff] hover:bg-[#dce9ff] text-[#004ac6] font-semibold text-xs transition">
-                        <span>Buka Portal Presensi Siswa</span>
-                        <span>&rarr;</span>
-                    </a>
                 </div>
+                <x-input-error :messages="$errors->get('password')" class="mt-1.5" />
             </div>
-        </div>
-    </div>
+
+            <div class="flex items-center">
+                <input id="remember_me"
+                       type="checkbox"
+                       name="remember"
+                       class="h-4 w-4 rounded border-[#CBD5E1] text-[#2563EB] focus:ring-[#2563EB]">
+                <label for="remember_me" class="ml-2 cursor-pointer select-none text-xs font-medium text-[#475569]">
+                    Ingat saya
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white transition hover:bg-[#1D4ED8] focus:outline-none focus:ring-4 focus:ring-[#DBEAFE]">
+                Masuk ke Akun
+            </button>
+        </form>
+
+        <script>
+            (function () {
+                const input = document.getElementById('password');
+                const toggle = document.getElementById('toggle-password');
+                const eyeShow = document.getElementById('eye-icon-show');
+                const eyeHide = document.getElementById('eye-icon-hide');
+
+                if (! input || ! toggle) {
+                    return;
+                }
+
+                toggle.addEventListener('click', function () {
+                    const isHidden = input.type === 'password';
+
+                    input.type = isHidden ? 'text' : 'password';
+                    eyeShow.classList.toggle('hidden', isHidden);
+                    eyeHide.classList.toggle('hidden', ! isHidden);
+                    toggle.setAttribute('aria-label', isHidden ? 'Sembunyikan sandi' : 'Tampilkan sandi');
+                    toggle.setAttribute('title', isHidden ? 'Sembunyikan sandi' : 'Tampilkan sandi');
+                    input.focus();
+                });
+            })();
+        </script>
+
+        <p class="mt-5 text-center text-xs text-[#64748B]">
+            Anda siswa?
+            <a href="{{ route('check-in.create') }}" class="font-semibold text-[#2563EB] hover:underline">Buka kiosk presensi</a>
+        </p>
+    </x-auth-shell>
 </x-guest-layout>

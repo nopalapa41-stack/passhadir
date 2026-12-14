@@ -14,8 +14,10 @@ class ClassSessionStatusController extends Controller
             'status' => $classSession->status,
             'passcode' => $classSession->passcode,
             'remaining_seconds' => $classSession->remainingSeconds(),
+            'expires_at' => $classSession->passcode_expires_at?->toIso8601String(),
             'total_siswa' => $classSession->attendances()->count(),
             'hadir' => $classSession->countByStatus('hadir'),
+            'terlambat' => $classSession->attendances()->where('is_late', true)->count(),
             'sakit_izin' => $classSession->countByStatus('sakit') + $classSession->countByStatus('izin'),
             'alpa' => $classSession->countByStatus('alpa'),
         ]);

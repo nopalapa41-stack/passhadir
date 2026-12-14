@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class PasscodeLogController extends Controller
 {
-    public function __construct(private readonly AnalyticsService $analytics)
-    {
-    }
+    public function __construct(private readonly AnalyticsService $analytics) {}
 
     public function index(Request $request)
     {

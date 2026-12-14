@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class ClassSession extends Model
 {
@@ -35,7 +36,7 @@ class ClassSession extends Model
     protected static function booted(): void
     {
         static::creating(function (ClassSession $session) {
-            $session->uuid ??= (string) \Illuminate\Support\Str::uuid();
+            $session->uuid ??= (string) Str::uuid();
         });
     }
 

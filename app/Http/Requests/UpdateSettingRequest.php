@@ -3,12 +3,13 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateSettingRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isAdmin() ?? false;
+        return $this->user()?->isAdmin() || $this->user()?->isTeacher();
     }
 
     public function rules(): array
@@ -16,8 +17,9 @@ class UpdateSettingRequest extends FormRequest
         return [
             'school_name' => ['required', 'string', 'max:255'],
             'school_start_time' => ['required', 'date_format:H:i'],
-            'late_cutoff_minutes' => ['required', 'integer', 'min:0', 'max:120'],
-            'passcode_expiration_seconds' => ['required', 'integer', 'min:10', 'max:1800'],
+            'passcode_expiration_seconds' => ['required', 'integer', Rule::in([180, 300, 600, 900])],
+            'late_tolerance_enabled' => ['required', 'boolean'],
+            'daily_recap_enabled' => ['required', 'boolean'],
         ];
     }
 }

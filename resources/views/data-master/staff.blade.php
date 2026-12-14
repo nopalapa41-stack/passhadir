@@ -66,7 +66,7 @@
                                 </div>
                                 <div>
                                     <p class="font-semibold text-slate-800">{{ $user->name }}</p>
-                                    <p class="text-xs text-slate-400">{{ $user->email }}</p>
+                                    <p class="text-xs text-slate-400">{{ $user->username ?? $user->email }}</p>
                                 </div>
                             </div>
                         </td>
@@ -153,6 +153,11 @@
                 <div>
                     <label class="block text-xs font-semibold text-slate-600 mb-1.5">NIP / Employee ID</label>
                     <input type="text" name="employee_id" placeholder="opsional"
+                           class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Username (Login Guru)</label>
+                    <input type="text" name="username" placeholder="contoh: Riskyputra.passhadir"
                            class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>

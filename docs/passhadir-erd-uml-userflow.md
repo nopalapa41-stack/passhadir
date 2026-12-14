@@ -78,6 +78,7 @@ erDiagram
         bigint class_session_id FK
         bigint student_id FK
         enum status "hadir, sakit, izin, alpa"
+        boolean is_late
         timestamp checked_in_at
         string note
         UK "class_session_id + student_id"
@@ -111,6 +112,8 @@ erDiagram
         string school_name
         time school_start_time
         smallint late_cutoff_minutes
+        boolean late_tolerance_enabled
+        boolean daily_recap_enabled
         smallint passcode_expiration_seconds
     }
 ```

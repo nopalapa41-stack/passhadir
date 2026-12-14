@@ -13,19 +13,28 @@ use Illuminate\Validation\ValidationException;
 
 class CheckInController extends Controller
 {
-    public function __construct(private readonly AttendanceService $attendanceService)
-    {
-    }
+    public function __construct(private readonly AttendanceService $attendanceService) {}
 
-    /** Public kiosk landing page — no auth required. */
+    /** Public student kiosk — no account required. */
     public function create()
     {
-        $activeSessions = ClassSession::active()
-            ->with(['schoolClass.department'])
-            ->latest('opened_at')
-            ->get();
+        $activeSessionCount = ClassSession::active()
+            ->where('passcode_expires_at', '>', now())
+            ->count();
 
-        return view('check-in.index', compact('activeSessions'));
+        $initialStudent = old('student_id')
+            ? Student::with('schoolClass:id,class_code')->find(old('student_id'))
+            : null;
+
+        return view('check-in.index', [
+            'activeSessionCount' => $activeSessionCount,
+            'initialStudent' => $initialStudent ? [
+                'id' => $initialStudent->id,
+                'nis' => $initialStudent->nis,
+                'name' => $initialStudent->name,
+                'class' => $initialStudent->schoolClass?->class_code ?? '—',
+            ] : null,
+        ]);
     }
 
     public function store(CheckInRequest $request): RedirectResponse
@@ -33,19 +42,16 @@ class CheckInController extends Controller
         $student = Student::with('schoolClass')->findOrFail($request->validated('student_id'));
         $inputPasscode = $request->validated('passcode');
 
-        // Cari sesi aktif untuk kelas siswa yang bersangkutan
+        if (! $student->school_class_id) {
+            throw ValidationException::withMessages([
+                'student_id' => 'Data kelas siswa belum diatur. Hubungi admin sekolah.',
+            ]);
+        }
+
         $session = ClassSession::where('school_class_id', $student->school_class_id)
             ->where('status', 'active')
             ->latest('opened_at')
             ->first();
-
-        // Fallback: cari sesi aktif yang kodenya cocok jika kelas belum terpetakan
-        if (! $session) {
-            $session = ClassSession::active()
-                ->where('passcode', $inputPasscode)
-                ->latest('opened_at')
-                ->first();
-        }
 
         if (! $session) {
             $anyActive = ClassSession::active()->exists();
@@ -61,7 +67,7 @@ class CheckInController extends Controller
 
         return redirect()
             ->route('check-in.create')
-            ->with('success', "Absensi berhasil! {$student->name} ({$student->schoolClass?->class_code}) tercatat Hadir pada ".now()->format('H:i')." WIB.");
+            ->with('success', "Absensi berhasil! {$student->name} ({$student->schoolClass?->class_code}) tercatat Hadir pada ".now()->format('H:i').' WIB.');
     }
 
     /** Lightweight endpoint powering the name/NIS autocomplete field. */

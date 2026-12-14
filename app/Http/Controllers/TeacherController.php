@@ -33,6 +33,14 @@ class TeacherController extends Controller
         $validated = $request->validate([
             'employee_id' => ['required', 'string', 'unique:users,employee_id'],
             'name' => ['required', 'string', 'max:255'],
+            'username' => [
+                'nullable',
+                'string',
+                'max:255',
+                'unique:users,username',
+                'required_if:role,teacher',
+                'regex:/^[A-Za-z0-9._-]+$/',
+            ],
             'email' => ['required', 'email', 'unique:users,email'],
             'role' => ['required', Rule::in(['admin', 'teacher'])],
             'department' => ['nullable', 'string', 'max:255'],

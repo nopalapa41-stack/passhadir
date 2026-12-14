@@ -17,10 +17,10 @@ Dokumentasi onboarding tim, struktur modul, ERD, UML, user flow, dan workflow te
 | **Siswa** | Kiosk publik (`/`) tanpa login: cari nama/NIS lalu input passcode 4 digit |
 
 ### User flow inti
-1. Guru membuka `Sesi Kelas` → sistem generate passcode 4 digit + set masa berlaku (default 30 detik, bisa diubah di Settings).
+1. Guru membuka `Sesi Kelas` → sistem generate passcode 4 digit + set masa berlaku (default 5 menit; opsi 3/5/10/15 menit di Settings).
 2. Guru menuliskan passcode di papan tulis / menampilkannya di layar.
 3. Siswa membuka kiosk (`/`), memilih nama, mengetik passcode.
-4. Sistem memvalidasi: jika benar & belum kedaluwarsa → status `hadir`; jika salah/kedaluwarsa → dicatat ke `passcode_attempts` sebagai *flagged* dan siswa diminta minta kode baru.
+4. Sistem memvalidasi: jika benar & belum kedaluwarsa → status `hadir`; jika check-in melewati toleransi 15 menit → tetap `hadir` dengan penanda `Terlambat`; jika salah/kedaluwarsa → dicatat ke `passcode_attempts` sebagai *flagged* dan siswa diminta minta kode baru.
 5. Guru bisa **Generate Kode Baru** kapan pun (passcode lama otomatis invalid), **Jeda Sesi**, atau **Tutup Sesi** (sisa siswa yang belum check-in otomatis berstatus `alpa`).
 6. Admin memonitor semua kelas secara live di Overview, mengaudit passcode di Passcode Logs, dan mengelola data master (siswa/guru/departemen) di halaman terkait.
 
@@ -33,8 +33,8 @@ Dokumentasi onboarding tim, struktur modul, ERD, UML, user flow, dan workflow te
 | Data Master (`/data-master`) | Tab (All/Students/Teachers/Admin TU), search, tabel CRUD, modal tambah entri |
 | Department Management (`/departments`) | Card ledger per departemen, tabel alokasi kelas, modal tambah kelas |
 | Passcode Logs (`/passcode-logs`) | 3 stat card, filter (kelas/status/search), tabel audit |
-| Settings (`/settings`) | Tab, form threshold kehadiran |
-| Analytics (`/analytics`) | Stat card, bar chart & line chart (Chart.js) |
+| Settings (`/settings`) | Identitas sekolah, durasi kode presensi, toleransi keterlambatan, rekap email harian |
+| Analytics (`/analytics`) | Filter rombel/periode, ringkasan, tren mingguan, rekap siswa, modal riwayat, export Excel/PDF |
 
 ---
 
@@ -140,11 +140,17 @@ mysql -u root -p -e "CREATE DATABASE passhadir CHARACTER SET utf8mb4;"
 php artisan migrate --seed
 ```
 Ini akan membuat:
-- 1 akun admin: `admin@passhadir.test` / `password`
-- 7 akun guru (password sama: `password`)
-- 4 departemen (RPL, TKJ, MM, AK), 6 kelas, ~180 siswa
-- 1 sesi kelas aktif di **X RPL 1** dengan passcode `8492` (untuk demo langsung)
-- 12 leave request pending
+- 1 akun admin: `admin@passhadir.test` / `password` (atau `ADM-991` / `password`)
+- 5 akun guru (password sama: `password`), login memakai username:
+  - `Atik.passhadir`
+  - `Riskyputra.passhadir`
+  - `Agusprasetyo.passhadir`
+  - `Nanda.passhadir`
+  - `Putra.passhadir`
+- 4 departemen (RPL, TKR, TPM, TITL) dan 4 kelas
+- 45 siswa RPL + 28-42 siswa acak untuk masing-masing kelas TKR/TPM/TITL
+- 1 sesi kelas aktif di **XII RPL 1** dengan passcode `8492` dan contoh siswa terlambat (untuk demo langsung)
+- 1 leave request pending
 
 ### F. Jalankan development server
 ```bash
@@ -154,7 +160,7 @@ npm run dev               # Vite dev server untuk hot-reload Tailwind/JS
 Buka dua terminal terpisah untuk kedua perintah di atas.
 
 ### G. Login
-- Portal admin/guru: `http://localhost:8000/login` (dari Breeze) → gunakan akun seeded di atas.
+- Portal admin/guru: `http://localhost:8000/login` → guru login dengan username (mis. `Riskyputra.passhadir`), admin dengan email/employee ID.
 - Kiosk siswa: `http://localhost:8000/` (tidak perlu login).
 
 ---

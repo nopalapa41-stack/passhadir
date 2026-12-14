@@ -3,80 +3,45 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>PassHadir — Kiosk Presensi Mandiri Siswa</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'Pass Absen' }} — Pass Hadir</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>[x-cloak]{display:none!important}</style>
 </head>
-<body class="min-h-full bg-slate-100 text-slate-900 font-sans flex flex-col justify-between antialiased selection:bg-emerald-500 selection:text-white">
-    {{-- Modern Top Navbar (Emerald Theme from Figma) --}}
-    <header class="bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-800 text-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            {{-- Left: Brand & School Name --}}
-            <div class="flex items-center gap-3.5">
-                <a href="{{ route('check-in.create') }}" class="h-11 w-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shadow-inner hover:bg-white/20 transition">
-                    <svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </a>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-xl font-bold tracking-tight text-white">PassHadir</span>
-                        <span class="px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/40 text-emerald-100 rounded-full border border-emerald-400/30">Kiosk Siswa</span>
-                    </div>
-                    <p class="text-xs text-emerald-100/80 font-medium">SMA NEGERI 1 &bull; ANJUNGAN PRESENSI MANDIRI</p>
-                </div>
-            </div>
+<body class="min-h-full bg-[#f8faff] text-[#0b1c30] font-sans flex flex-col antialiased selection:bg-[#004ac6] selection:text-white">
+    <header class="w-full bg-white border-b border-[#e6ecf5] sticky top-0 z-30">
+        <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="{{ route('check-in.create') }}" class="inline-flex items-center gap-2.5">
+                <svg class="h-6 w-6 text-[#004ac6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                </svg>
+                <span class="text-[15px] font-bold tracking-tight text-[#004ac6]">Pass Hadir</span>
+                <span class="hidden sm:inline-flex rounded-full bg-[#EFF4FF] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#434655]">Pass Absen</span>
+            </a>
 
-            {{-- Center: Live Realtime Clock --}}
-            <div class="hidden md:flex flex-col items-center bg-black/15 px-4 py-1.5 rounded-xl border border-white/10"
-                 x-data="{ time: '', date: '' }"
-                 x-init="
-                    const update = () => {
-                        const now = new Date();
-                        time = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' WIB';
-                        date = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-                    };
-                    update();
-                    setInterval(update, 1000);
-                 ">
-                <span class="font-mono text-lg font-bold tracking-widest text-emerald-200" x-text="time">--:--:-- WIB</span>
-                <span class="text-[11px] text-white/80 font-medium" x-text="date">{{ now()->translatedFormat('l, d F Y') }}</span>
-            </div>
-
-            {{-- Right: Link to Teacher/Admin Portal --}}
-            <div class="flex items-center gap-3">
-                @auth
-                    <a href="{{ route('dashboard') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-emerald-800 hover:bg-emerald-50 font-semibold text-xs transition shadow-xs">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                        </svg>
-                        <span>Dashboard Guru</span>
-                    </a>
-                @else
-                    <a href="{{ route('login') }}"
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-medium text-xs transition backdrop-blur-xs">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-                        </svg>
-                        <span>Portal Guru / Admin</span>
-                    </a>
-                @endauth
-            </div>
+            <a href="{{ route('login') }}"
+               class="inline-flex h-9 items-center gap-2 rounded-lg border border-[#DCE4F0] bg-white px-3 text-xs font-semibold text-[#434655] transition hover:border-[#004ac6] hover:text-[#004ac6]">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                Login Guru / Admin
+            </a>
         </div>
     </header>
 
-    {{-- Main Content Slot --}}
-    <main class="flex-1 py-8 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+    <main class="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
         {{ $slot }}
     </main>
 
-    {{-- Footer --}}
-    <footer class="py-4 border-t border-slate-200 bg-white/60 backdrop-blur-xs text-center text-xs text-slate-500">
-        <p>&copy; {{ date('Y') }} PassHadir &bull; Sistem Presensi Mandiri Sekolah Menengah Atas 1</p>
+    <footer class="border-t border-[#e6ecf5] bg-white px-4 py-4 text-center text-[11px] text-[#737686]">
+        Pass Hadir &bull; Presensi sekolah tanpa instalasi aplikasi
     </footer>
 </body>
 </html>

@@ -14,6 +14,7 @@ class Attendance extends Model
         'class_session_id',
         'student_id',
         'status',
+        'is_late',
         'checked_in_at',
         'note',
     ];
@@ -21,6 +22,7 @@ class Attendance extends Model
     protected function casts(): array
     {
         return [
+            'is_late' => 'boolean',
             'checked_in_at' => 'datetime',
         ];
     }

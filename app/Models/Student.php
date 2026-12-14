@@ -72,4 +72,11 @@ class Student extends Model
 
         return round(($hadir / $total) * 100, 1);
     }
+
+    public function initials(): string
+    {
+        $parts = preg_split('/\s+/', trim($this->name));
+
+        return strtoupper(substr($parts[0] ?? 'S', 0, 1).substr($parts[count($parts) - 1] ?? 'S', 0, 1));
+    }
 }
