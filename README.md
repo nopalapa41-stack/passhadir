@@ -140,7 +140,7 @@ mysql -u root -p -e "CREATE DATABASE passhadir CHARACTER SET utf8mb4;"
 php artisan migrate --seed
 ```
 Ini akan membuat:
-- 1 akun admin: `admin@passhadir.test` / `password` (atau `ADM-991` / `password`)
+- 1 akun admin: login memakai username `admin.passhadir` / `password`
 - 5 akun guru (password sama: `password`), login memakai username:
   - `Atik.passhadir`
   - `Riskyputra.passhadir`
@@ -160,7 +160,7 @@ npm run dev               # Vite dev server untuk hot-reload Tailwind/JS
 Buka dua terminal terpisah untuk kedua perintah di atas.
 
 ### G. Login
-- Portal admin/guru: `http://localhost:8000/login` → guru login dengan username (mis. `Riskyputra.passhadir`), admin dengan email/employee ID.
+- Portal admin/guru: `http://localhost:8000/login` → login memakai **username saja** (admin: `admin.passhadir`, guru: mis. `Riskyputra.passhadir`).
 - Kiosk siswa: `http://localhost:8000/` (tidak perlu login).
 
 ---

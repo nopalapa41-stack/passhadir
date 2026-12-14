@@ -30,6 +30,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::factory()->create([
             'employee_id' => 'ADM-991',
             'name' => 'Dina Marlina',
+            'username' => 'admin.passhadir',
             'email' => 'admin@passhadir.test',
             'password' => Hash::make('password'),
             'role' => 'admin',

@@ -94,6 +94,7 @@ Data akun staff penting:
 
 - employee ID;
 - nama;
+- username (dipakai untuk login);
 - email;
 - role;
 - departemen;
@@ -324,6 +325,12 @@ Alamat penting:
 ## 9. Akun Demo Seeder
 
 Seeder menyediakan akun demo dengan password `password`.
+
+- Admin/TU: username `admin.passhadir`.
+- Guru: username `<NamaTanpaSpasi>.passhadir` (mis. `Riskyputra.passhadir`).
+- Siswa tidak login; check-in lewat kiosk dengan nama/NIS dan passcode kelas.
+
+Semua akun staff (admin & guru) login memakai **username saja**.
 
 Gunakan hanya untuk development. Sebelum production:
 

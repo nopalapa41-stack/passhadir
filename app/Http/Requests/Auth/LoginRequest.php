@@ -29,8 +29,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Teachers log in with a username; admins with email or employee ID.
-            'email' => ['required', 'string', 'max:255'],
+            // All staff (admin & teacher) log in with a username.
+            'username' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
         ];
     }
@@ -44,14 +44,10 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        $identity = $this->string('email')->trim()->toString();
+        $identity = $this->string('username')->trim()->toString();
         $password = $this->string('password')->toString();
 
         $staff = User::whereRaw('LOWER(username) = ?', [Str::lower($identity)])->first();
-
-        $staff ??= User::where('role', 'admin')
-            ->where(fn ($query) => $query->where('email', $identity)->orWhere('employee_id', $identity))
-            ->first();
 
         if ($staff && Auth::attempt(['email' => $staff->email, 'password' => $password], $this->boolean('remember'))) {
             RateLimiter::clear($this->throttleKey());
@@ -62,7 +58,7 @@ class LoginRequest extends FormRequest
         RateLimiter::hit($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.failed'),
+            'username' => trans('auth.failed'),
         ]);
 
     }
@@ -83,7 +79,7 @@ class LoginRequest extends FormRequest
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
         throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
+            'username' => trans('auth.throttle', [
                 'seconds' => $seconds,
                 'minutes' => ceil($seconds / 60),
             ]),
@@ -95,6 +91,6 @@ class LoginRequest extends FormRequest
      */
     public function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->string('email')).'|'.$this->ip());
+        return Str::transliterate(Str::lower($this->string('username')).'|'.$this->ip());
     }
 }

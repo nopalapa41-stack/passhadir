@@ -7,18 +7,18 @@
             @csrf
 
             <div>
-                <label for="email" class="mb-2 block text-xs font-semibold uppercase tracking-[0.6px] text-[#334155]">
+                <label for="username" class="mb-2 block text-xs font-semibold uppercase tracking-[0.6px] text-[#334155]">
                     Username
                 </label>
-                <input id="email"
+                <input id="username"
                        type="text"
-                       name="email"
-                       value="{{ old('email') }}"
+                       name="username"
+                       value="{{ old('username') }}"
                        required
                        autocomplete="username"
-                       placeholder="Masukkan username Anda"
+                       placeholder="Masukkan username"
                        class="block h-[45px] w-full rounded-lg border border-[#E2E8F0] bg-white px-4 text-sm text-[#0F172A] placeholder-[#94A3B8] transition focus:border-[#2563EB] focus:outline-none focus:ring-3 focus:ring-[#DBEAFE]">
-                <x-input-error :messages="$errors->get('email')" class="mt-1.5" />
+                <x-input-error :messages="$errors->get('username')" class="mt-1.5" />
             </div>
 
             <div>

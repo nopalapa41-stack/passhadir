@@ -38,24 +38,36 @@ class RouteSmokeTest extends TestCase
         $student = Student::firstOrFail();
 
         $this->post('/login', [
-            'email' => $student->nis,
+            'username' => $student->nis,
             'password' => 'password',
-        ])->assertSessionHasErrors('email');
+        ])->assertSessionHasErrors('username');
 
         $this->assertGuest();
         $this->assertNull(session('student_id'));
     }
 
-    public function test_staff_can_login_with_email(): void
+    public function test_admin_can_login_with_username(): void
     {
         $admin = User::where('role', 'admin')->firstOrFail();
 
         $this->post('/login', [
-            'email' => $admin->email,
+            'username' => 'admin.passhadir',
             'password' => 'password',
         ])->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticatedAs($admin);
+    }
+
+    public function test_admin_cannot_login_with_email(): void
+    {
+        $admin = User::where('role', 'admin')->firstOrFail();
+
+        $this->post('/login', [
+            'username' => $admin->email,
+            'password' => 'password',
+        ])->assertSessionHasErrors('username');
+
+        $this->assertGuest();
     }
 
     public function test_teacher_can_login_with_username(): void
@@ -63,7 +75,7 @@ class RouteSmokeTest extends TestCase
         $teacher = User::where('name', 'Risky Putra')->firstOrFail();
 
         $this->post('/login', [
-            'email' => 'riskyputra.passhadir',
+            'username' => 'riskyputra.passhadir',
             'password' => 'password',
         ])->assertRedirect(route('dashboard'));
 
@@ -75,9 +87,9 @@ class RouteSmokeTest extends TestCase
         $teacher = User::where('name', 'Risky Putra')->firstOrFail();
 
         $this->post('/login', [
-            'email' => $teacher->email,
+            'username' => $teacher->email,
             'password' => 'password',
-        ])->assertSessionHasErrors('email');
+        ])->assertSessionHasErrors('username');
 
         $this->assertGuest();
     }
