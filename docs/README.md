@@ -19,8 +19,8 @@ Tujuan utama sistem:
 |---|---|
 | Backend | Laravel 13, PHP 8.3+ |
 | Tampilan | Blade, Tailwind CSS v4, Alpine.js |
-| Database lokal | SQLite |
-| Database produksi yang disarankan | MySQL atau PostgreSQL |
+| Database lokal | MySQL atau MariaDB |
+| Database produksi yang disarankan | MySQL atau MariaDB |
 | Asset build | Vite |
 | Autentikasi | Laravel Breeze |
 | API internal | Laravel route dan Sanctum |
@@ -283,7 +283,7 @@ Student
 - Composer;
 - Node.js 20 atau lebih baru;
 - npm;
-- SQLite untuk lokal, atau MySQL/PostgreSQL untuk produksi.
+- MySQL/MariaDB (mis. melalui Laragon atau XAMPP) untuk lokal maupun produksi.
 
 ### Instalasi
 

@@ -130,7 +130,7 @@ npm install
 cp .env.example .env
 php artisan key:generate
 ```
-Sesuaikan `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` di `.env`, lalu buat database:
+Pastikan MySQL/MariaDB sudah berjalan (mis. Laragon/XAMPP). Sesuaikan `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` di `.env`, lalu buat database:
 ```bash
 mysql -u root -p -e "CREATE DATABASE passhadir CHARACTER SET utf8mb4;"
 ```
